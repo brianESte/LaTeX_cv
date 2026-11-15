@@ -7,8 +7,15 @@
 	eduStyle=2
 ]{../templates/cv_res}
 
+% Load PII from an external file..
+\parseKeyValueFile{pii.dat}{:}
+
 \name{Brian Stephenson}
+\birthday{\getPII{birthday}}
 \nationality{Vereinigte Staaten}
+\address{\getPII{address}}{\getPII{zipcode}}{\getPII{city}}
+\email{\getPII{email}}
+\phone{\getPII{phone}}
 \profilepicture{../res/beige_wall_cropped.jpg}
 \githubLink{github.com/brianESte}
 
@@ -20,7 +27,8 @@
 	[Darmstadt]{03.2024 -- }{%
 	{Entwicklung eines Algorithmus für Pfadplannung auf einem Objekt einfacher arbiträrer Geometrie},
 	{Lektorierung von wissenschaftlichen Arbeiten von Mitarbeitern},
-	{Umarbeitung von Code eines eingebetteten Projekts, um Programgröße anzupassen und die Schnittstelle zwischen Rechner und Mikrokonroller zu vereinheitlichen}
+	{Umarbeitung von Code eines eingebetteten Projekts, um Programgröße zu optimieren und die Schnittstelle zwischen Rechner und Mikrokonroller zu vereinheitlichen},
+	{Umarbeitung und Erweiterung eines Raspberry Pi Projekts, der mehrere serielle Schnittstellen verwaltet, um Programmfunktionalität und Codelesbarkeit aufzuwerten}
 }
 \employmentEntry{Hilfswissenschaftler WalkerChair Project}{SIM Institute, TU Darmstadt}
 {04.2023 -- 09.2023}{%

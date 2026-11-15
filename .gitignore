@@ -14,3 +14,6 @@
 
 # Rich text formats
 *.docx
+
+# PII
+pii.dat

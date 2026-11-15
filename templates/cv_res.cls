@@ -55,7 +55,35 @@
 \ProcessKeyvalOptions*
 % In LaTeX, you can define class options to change command styles, such as using `\DeclareOption{green}{\renewcommand{\headlinecolor}{\color{green}}}` to alter the `\headlinecolor` command based on the class option specified.
 
+% Personal information
 \ExplSyntaxOn
+\prop_new:N \l_pii
+%% Parser function
+% \parseKeyValueFile{data file}{delimiter}
+\NewDocumentCommand{\parseKeyValueFile}{m m}{
+	% Create reading stream, then open file
+	\ior_new:N \kv_file_stream
+	\ior_open:Nn \kv_file_stream {#1}
+	% Read file line by line
+	\ior_str_map_inline:Nn \kv_file_stream {
+		\seq_set_split:Nnn \kv_seq {#2} {##1}
+		\seq_if_empty:NF \kv_seq {
+			\seq_pop:NN \kv_seq \kv_key
+			\seq_pop:NN \kv_seq \kv_value
+			% Store the key-value pair in the property list
+			\prop_put:NVV \l_pii {\kv_key} {\kv_value}
+		}
+	}
+	\ior_close:N \kv_file_stream
+}
+
+%% key-value retrieval function
+% \getValue{key}
+\NewDocumentCommand{\getPII}{m}{
+	\prop_get:NnNTF \l_pii {#1} \kv_value {\tl_use:N \kv_value} {value~missing}
+}
+
+% Parse theme color
 \str_case:VnF{\myclass@themeColor}{
 	{blue}{
 \definecolor{primaryColor}{RGB}{0, 43, 128}%
@@ -324,7 +352,13 @@
 \parbox{\textwidth}{%
 	\noindent\textbf{\IfValueTF{#3}{#2,~#3}{#2}}
 	% TODO: make the spacing dynamic...
-	\par\noindent #5\hfill#6\hspace{0.3\textwidth}#4\bigskip
+	%\par\noindent #5\hfill#6\hspace{0.23\textwidth}#4\bigskip
+	\par
+	% https://tex.stackexchange.com/a/539736 to remove minor indent before left cell
+	\begin{tabularx}{\textwidth}{@{}p{10cm} >{}X >{}r@{}}
+		% ^-- temporary fix until eduListEnv created
+		#5 & #6 & #4
+	\end{tabularx}\bigskip
 }
 	}% end 0
 	{ 1 }{% begin educationEntry 1
@@ -374,7 +408,7 @@
 \end{multicols}
 }
 
-%%% Skill list (mid) functions
+%%% Skill-level list functions
 %% Shape functions
 % Define shape keys
 % Read this for more details: https://tikz.dev/pgfkeys
@@ -404,7 +438,7 @@
 	% \smallskip%
 }
 
-%% Skill list (mid-level details: name + skill level)
+%% Skill+level list
 % List title (optional), list of skills (name-lvl pairs), shape, [color]
 \NewDocumentCommand{\skillLevelList}{o m m o}{%
 	% NOTE: renew-do must be outside of tabular environment,

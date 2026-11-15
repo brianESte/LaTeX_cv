@@ -1,6 +1,11 @@
 % !TeX program = pdflatex
-\documentclass{article}
-% TODO: create a "CV" class
+\documentclass[
+	themeColor=blue,
+	lang=US,
+	titleStyle=0,
+	jobExpStyle=0,
+	eduStyle=0
+]{../templates/cv_res}
 
 % reminder that TeX packages can be updated with
 % $ tlmgr --help
@@ -9,27 +14,20 @@
 % and globally/in the database:
 % $ tlmgr search --global <package name>
 
-%%% PAGE DIMENSIONS
-\usepackage{geometry} % to change the page dimensions
-\geometry{a4paper} % or letterpaper (US) or a5paper or....
-\geometry{margin=1.5cm} % for example, change the margins to 2 inches all round
-% Load custom CV package, enter title information
-\usepackage{../templates/cv_US}
 \name{Brian E. Stephenson}
-% \address{YOUR ADDRESS HERE}
-\phone{PHONE NUMBER HERE}
-% \email{YOUR EMAIL HERE}
+% \birthday{}
+% \birthplace{}
+% \nationality{}
+% \familyStatus{}
+% \address{street}{zipcode}{city}
+% \phone{}
+% \email{}
 
 % Font setup
 \usepackage[T1]{fontenc}
 \renewcommand{\familydefault}{\sfdefault}
 % Font colors
-\usepackage{xcolor}
 \definecolor{mid-blue}{HTML}{1F497D}
-% Tables
-\usepackage{tabularx}
-% To enable multi-column lists
-\usepackage{multicol}
 % Needspace to ensure some content stays together
 \usepackage{needspace}
 
@@ -40,7 +38,7 @@
 	{\normalfont\Large\bfseries}}
 \makeatother
 
-\newcommand{\Section}[1]{\section*{\textcolor{mid-blue}{#1}}%
+\renewcommand{\Section}[1]{\section*{\textcolor{mid-blue}{#1}}%
 	\hrule height 0.3mm\vspace{4mm}%
 }
 
@@ -60,7 +58,8 @@ March 2024 -- Present}{%
 	{Developed a coverage path planning algorithm to be applied to an object of simple arbitrary geometry},
 	{Proofread coworker's scientific papers},
 	% GEKA project
-	{Refactored code in an embedded project to reduce program size and standardize the computer-microcontroller interface}
+	{Refactored code in an embedded project to reduce program size and standardize the computer-microcontroller interface},
+	{Refactored and expanded upon a codebase managing multiple serial peripheral connections to enhance program functionality and code readability}% <-- Current project
 }
 \employmentEntry{Lab Assistant, WalkerChair Project, SIM Institute, TU Darmstadt}{%
 Darmstadt, Germany}{%
